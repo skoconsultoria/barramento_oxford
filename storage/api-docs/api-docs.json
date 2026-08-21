@@ -1,0 +1,1837 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Barramento",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://187.77.249.155:8080",
+            "description": "Servidor Homologação"
+        }
+    ],
+    "paths": {
+        "/api/classes-desconto": {
+            "get": {
+                "tags": [
+                    "Classes desconto"
+                ],
+                "summary": "Listagem / Busca de Classes de Desconto",
+                "description": "Retorna todas as classes de desconto. Se passados os parâmetros codEmpresa e codClasse, retorna um registro específico.",
+                "operationId": "7947242cbdb5ec1f8add0da415d4ec16",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa para filtro específico",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codClasse",
+                        "in": "query",
+                        "description": "Código da Classe para filtro específico",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no retorno dos dados",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Classes desconto"
+                ],
+                "summary": "Sincronização de Classes de Desconto Dinâmico (UpInsert)",
+                "description": "Insere ou atualiza registros na tabela classes_desconto dinamicamente usando chaves compostas.",
+                "operationId": "21ed94bbe1667dab1bacae19c50cc25b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codClasse"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "codClasse": {
+                                        "type": "string",
+                                        "example": "DESC_PRIME"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Classe de desconto sincronizada com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Classe de desconto processada"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Chaves obrigatórias ausentes"
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            }
+        },
+        "/api/clientes": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Consulta de Clientes",
+                "description": "Retorna clientes filtrados por Empresa e Origem (obrigatórios). Pode-se filtrar também por Código, CPF/CNPJ ou Status de Integração. Suporta paginação para grandes volumes de dados.",
+                "operationId": "f8eafbc2e9500413091c7f84a4470b84",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "origem",
+                        "in": "query",
+                        "description": "Origem dos dados (Ex: ERP)",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codCliente",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "cpfCnpj",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "statusIntegracao",
+                        "in": "query",
+                        "description": "Filtro opcional pelo status da integração",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Número da página atual",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Quantidade de registros por página (Máx: 500)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "400": {
+                        "description": "Parâmetros obrigatórios ausentes"
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Sincronização de Cliente (Upsert)",
+                "description": "Envia os dados do cliente. O sistema mapeia automaticamente as colunas enviadas.",
+                "operationId": "2a8a28c7aec782e1af95193a65053e68",
+                "parameters": [
+                    {
+                        "name": "X-Bypass-Audit",
+                        "in": "header",
+                        "description": "Envie 'true' para desativar temporariamente a auditoria de logs durante cargas massivas.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "false"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codCliente"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "codCliente": {
+                                        "type": "string",
+                                        "example": "C12345"
+                                    },
+                                    "outros_campos": {
+                                        "description": "Aceita qualquer coluna da tabela clientes",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Processado"
+                    }
+                }
+            }
+        },
+        "/api/condicao-venda": {
+            "get": {
+                "tags": [
+                    "Condições de Venda"
+                ],
+                "summary": "Consulta Condições de Venda",
+                "description": "Retorna todas as condições de venda filtradas por empresa (codEmpresa obrigatório).",
+                "operationId": "3f393794bb4266069657f0607b1d6f6c",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codPagamento",
+                        "in": "query",
+                        "description": "Código da Condição de Pagamento",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Condições de Venda"
+                ],
+                "summary": "Sincronização de Condição de Venda (Upsert)",
+                "description": "Envia os dados da condição. Utiliza codEmpresa e codPagamento como chave composta para atualizar ou criar.",
+                "operationId": "112b4d2c6db7f03736103df1c16e7b0d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codPagamento"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "codPagamento": {
+                                        "type": "string",
+                                        "example": "001"
+                                    },
+                                    "nome": {
+                                        "type": "string",
+                                        "example": "001"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Processado"
+                    }
+                }
+            }
+        },
+        "/api/decoracoes": {
+            "get": {
+                "tags": [
+                    "Decoracoes"
+                ],
+                "summary": "Lista decorações com filtros",
+                "operationId": "08ef05b88db4e39ece1baf43ecc63951",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codDecoracao",
+                        "in": "query",
+                        "description": "Código da Decoração",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Decoracoes"
+                ],
+                "summary": "Cria ou atualiza uma decoração (Upsert)",
+                "operationId": "c622bad3b69ed4c3d6032472aa9fff2f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codMarca",
+                                    "codDecoracao",
+                                    "nome"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "integer",
+                                        "example": 100
+                                    },
+                                    "codMarca": {
+                                        "type": "string",
+                                        "example": "M01"
+                                    },
+                                    "codLinha": {
+                                        "type": "string",
+                                        "example": "L01"
+                                    },
+                                    "codDecoracao": {
+                                        "type": "string",
+                                        "example": "D01"
+                                    },
+                                    "nome": {
+                                        "type": "string",
+                                        "example": "FOSCO ACETINADO"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no processamento"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/estoque-centralizado": {
+            "post": {
+                "tags": [
+                    "Estoque"
+                ],
+                "summary": "Sincronização de Estoque Centralizado Dinâmico (UpInsert)",
+                "description": "Insere ou atualiza registros na tabela estoque_centralizado dinamicamente usando chaves compostas.",
+                "operationId": "bf434304afccab76bdadeb6003c4fb70",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codigoProduto",
+                                    "deposito",
+                                    "localizacao"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "codProduto": {
+                                        "type": "string",
+                                        "example": "PROD-99823"
+                                    },
+                                    "deposito": {
+                                        "type": "string",
+                                        "example": "DEP01"
+                                    },
+                                    "localizacao": {
+                                        "type": "string",
+                                        "example": "LOC01"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Estoque sincronizado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Estoque processado"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Chaves obrigatórias ausentes"
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            }
+        },
+        "/api/linhas": {
+            "get": {
+                "tags": [
+                    "Linhas"
+                ],
+                "summary": "Lista linhas com filtros",
+                "operationId": "3f2b06df34b573134721cd13ad508264",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codLinha",
+                        "in": "query",
+                        "description": "Código da Linha",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Linhas"
+                ],
+                "summary": "Cria ou atualiza uma linha (Upsert)",
+                "operationId": "06a04c125d0ac42f5f790d423b6b3487",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codLinha",
+                                    "nome"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "integer",
+                                        "example": 100
+                                    },
+                                    "codMarca": {
+                                        "type": "string",
+                                        "example": "M01"
+                                    },
+                                    "codLinha": {
+                                        "type": "string",
+                                        "example": "L01"
+                                    },
+                                    "nome": {
+                                        "type": "string",
+                                        "example": "LINHA PREMIUM"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no processamento"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/marcas": {
+            "get": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Lista marcas com filtros",
+                "operationId": "cdf1f15837825105957dc1b6581c9377",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codMarca",
+                        "in": "query",
+                        "description": "Código da Marca",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Cria ou atualiza uma marca (Upsert)",
+                "operationId": "011cfb0f49c0cd34dc812d3c5e40e41f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codMarca",
+                                    "nome"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "integer",
+                                        "example": 100
+                                    },
+                                    "codMarca": {
+                                        "type": "string",
+                                        "example": "M01"
+                                    },
+                                    "codLinha": {
+                                        "type": "string",
+                                        "example": "L01"
+                                    },
+                                    "codDecoracao": {
+                                        "type": "string",
+                                        "example": "D01"
+                                    },
+                                    "nome": {
+                                        "type": "string",
+                                        "example": "MARCA EXEMPLO"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no processamento"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/pedidos": {
+            "get": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Consulta de Pedidos por Empresa e Origem",
+                "description": "Retorna os pedidos filtrados obrigatoriamente por Empresa e Origem. Filtros de Pedido e Referência são opcionais.",
+                "operationId": "e848822b988b4e4cf96af0f71f29581c",
+                "parameters": [
+                    {
+                        "name": "origem",
+                        "in": "query",
+                        "description": "Origem do Pedido (Obrigatório)",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa (Obrigatório)",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codPedido",
+                        "in": "query",
+                        "description": "Código do pedido (Opcional)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codReferencia",
+                        "in": "query",
+                        "description": "Código de referência do item (Opcional)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "statusIntegracao",
+                        "in": "query",
+                        "description": "Status de integração (Opcional)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lista de pedidos retornada"
+                    },
+                    "400": {
+                        "description": "Parâmetros obrigatórios ausentes"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Sincronização de Pedido Completo (UpInsert)",
+                "operationId": "36884e796fd6f470919017f7ca543cd0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codPedido",
+                                    "origem"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "codPedido": {
+                                        "type": "string",
+                                        "example": "PV2026-001"
+                                    },
+                                    "origem": {
+                                        "type": "string",
+                                        "example": "AX"
+                                    },
+                                    "detalhado": {
+                                        "properties": {
+                                            "observacao": {
+                                                "type": "string",
+                                                "example": "Entrega urgente"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
+                                    "itens": {
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "codReferencia"
+                                            ],
+                                            "properties": {
+                                                "codReferencia": {
+                                                    "type": "string",
+                                                    "example": "REF001"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Pedido processado"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/pedidos/log-importacao": {
+            "post": {
+                "tags": [
+                    "Logs de Importação"
+                ],
+                "summary": "Registra log de importação de pedido",
+                "operationId": "68c9d19e260c56be97c5462c4ed22a7c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "origem",
+                                    "codPedido",
+                                    "mensagem"
+                                ],
+                                "properties": {
+                                    "origem": {
+                                        "type": "string",
+                                        "example": "GEOVENDAS"
+                                    },
+                                    "codPedido": {
+                                        "type": "string",
+                                        "example": "GEOFV-20"
+                                    },
+                                    "pedido_UUID": {
+                                        "type": "string",
+                                        "example": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+                                        "nullable": true
+                                    },
+                                    "mensagem": {
+                                        "type": "string",
+                                        "example": "Processando!"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Log registrado com sucesso em pedidos_log_importacao",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Log registrado com sucesso"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/pedido-notas": {
+            "get": {
+                "tags": [
+                    "Pedido notas"
+                ],
+                "summary": "Listagem / Busca de Notas de Pedidos",
+                "description": "Retorna todas as notas de pedidos cadastradas. Se passados os parâmetros codEmpresa e numeroNF, retorna um registro específico.",
+                "operationId": "767caea945cc0d1a6f9cea65451a7bfb",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa para filtro específico",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "numeroNF",
+                        "in": "query",
+                        "description": "Número da NF para filtro específico",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no retorno dos dados",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Pedido notas"
+                ],
+                "summary": "Sincronização de Notas de Pedidos Dinâmico (UpInsert)",
+                "description": "Insere ou atualiza registros na tabela pedidos_notas dinamicamente usando chaves compostas.",
+                "operationId": "5154f1f76429f8870dacae59d0244241",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "numeroNF"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "numeroNF": {
+                                        "type": "string",
+                                        "example": "00015423"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Nota de pedido sincronizada com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Nota de pedido processada"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Chaves obrigatórias ausentes"
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            }
+        },
+        "/api/produtos": {
+            "get": {
+                "tags": [
+                    "Produtos"
+                ],
+                "summary": "Lista produtos com filtros",
+                "operationId": "68de3067634ab4598e5d2fe1adc9b3da",
+                "parameters": [
+                    {
+                        "name": "codReferencia",
+                        "in": "query",
+                        "description": "Filtrar por Código de Referência",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "descricao",
+                        "in": "query",
+                        "description": "Filtrar por Descrição",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Produtos"
+                ],
+                "summary": "Upsert dinâmico de Produtos",
+                "operationId": "7c186445d191eabc09f48da5cb16782f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codReferencia"
+                                ]
+                            },
+                            "example": {
+                                "codReferencia": "REF-ABC",
+                                "codMarca": "06",
+                                "peso": 8
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Processado com sucesso"
+                    },
+                    "400": {
+                        "description": "Erro nos dados"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/representantes-clientes": {
+            "get": {
+                "tags": [
+                    "Representantes x Clientes"
+                ],
+                "summary": "Consulta a carteira de clientes dos representantes",
+                "description": "Retorna os dados da view representantes_clientes com base na empresa e no representante.",
+                "operationId": "6b2e8f4880256826b1982f3e0d1db549",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codRepres",
+                        "in": "query",
+                        "description": "Código do Representante",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lista de vínculos encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/representantes": {
+            "get": {
+                "tags": [
+                    "Representantes"
+                ],
+                "summary": "Lista representantes com filtros dinâmicos",
+                "description": "Se nenhum filtro for passado, retorna os primeiros 100 registros. Se codRepres e codEmpresa forem passados, funciona como um 'show'.",
+                "operationId": "11aa582f11fbf940bc9e704a269f42ac",
+                "parameters": [
+                    {
+                        "name": "codRepres",
+                        "in": "query",
+                        "description": "Código do Representante (Exato)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "nome",
+                        "in": "query",
+                        "description": "Parte do nome (Busca parcial)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa (Filtro obrigatório para precisão)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "401": {
+                        "description": "Não autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Representantes"
+                ],
+                "summary": "Insere ou atualiza dados de representantes",
+                "description": "Aceita um único objeto JSON ou uma lista (array) de objetos para gravação via upsert.",
+                "operationId": "4265e23bd3d7cdc6466f7c96b0dfbff5",
+                "requestBody": {
+                    "description": "Payload contendo os dados do representante ou lote de representantes",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codRepres",
+                                    "nome"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "description": "Código da empresa",
+                                        "type": "string",
+                                        "example": "01"
+                                    },
+                                    "codRepres": {
+                                        "description": "Código do representante",
+                                        "type": "string",
+                                        "example": "REP001"
+                                    },
+                                    "nome": {
+                                        "description": "Nome do representante",
+                                        "type": "string",
+                                        "example": "REPRESENTANTE EXEMPLO LTDA"
+                                    },
+                                    "email": {
+                                        "description": "E-mail de contato",
+                                        "type": "string",
+                                        "example": "contato@exemplo.com.br"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "example": {
+                                "codEmpresa": "01",
+                                "codRepres": "REP001",
+                                "nome": "REPRESENTANTE EXEMPLO LTDA",
+                                "email": "contato@exemplo.com.br"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "400": {
+                        "description": "Dados inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/tabela-preco": {
+            "get": {
+                "tags": [
+                    "Tabela de Preços"
+                ],
+                "summary": "Lista configurações de tabelas com filtros",
+                "operationId": "b6486709f8a1b6bd1eb27bdd66a773a1",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codTabela",
+                        "in": "query",
+                        "description": "Código da Tabela",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "401": {
+                        "description": "Não autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Tabela de Preços"
+                ],
+                "summary": "Cria ou atualiza uma configuração de tabela",
+                "operationId": "6bd615d7520089c0606f49443f3bc8f2",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "codTabela": {
+                                        "type": "string",
+                                        "example": "001"
+                                    },
+                                    "nome": {
+                                        "type": "string",
+                                        "example": "Tabela Promocional"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "400": {
+                        "description": "Dados inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/tabelas-preco-produtos": {
+            "get": {
+                "tags": [
+                    "Tabela de Preços x Produtos"
+                ],
+                "summary": "Lista preços dos produtos com filtros dinâmicos",
+                "operationId": "117a9a6d60216d9fadc43f579cd2c3db",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codTabela",
+                        "in": "query",
+                        "description": "Código da Tabela",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codProduto",
+                        "in": "query",
+                        "description": "Código do Produto",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lista de preços encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Tabela de Preços x Produtos"
+                ],
+                "summary": "Cria ou atualiza o preço de um produto na tabela (Upsert)",
+                "operationId": "b7c7af24675c0131a95505ec785e8120",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codTabela",
+                                    "codProduto"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "codTabela": {
+                                        "type": "string",
+                                        "example": "001"
+                                    },
+                                    "codProduto": {
+                                        "type": "string",
+                                        "example": "PROD-99"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no processamento"
+                    },
+                    "400": {
+                        "description": "Dados obrigatórios ausentes"
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/tabela-repres": {
+            "get": {
+                "tags": [
+                    "Tabela de Preços x Representantes"
+                ],
+                "summary": "Lista vínculos de tabelas por representante",
+                "operationId": "b080ae47eafdacf74f6ac4055102a4c6",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "codRepres",
+                        "in": "query",
+                        "description": "Código do Representante",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Tabela de Preços x Representantes"
+                ],
+                "summary": "Vincula ou atualiza tabela de preço para representante (Upsert)",
+                "operationId": "321be3efb1bfa267384131ee4bb547d7",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codRepres",
+                                    "codTabela"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "codRepres": {
+                                        "type": "string",
+                                        "example": "R001"
+                                    },
+                                    "codTabela": {
+                                        "type": "string",
+                                        "example": "001"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no processamento"
+                    },
+                    "400": {
+                        "description": "Dados obrigatórios ausentes"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/tipos-venda": {
+            "get": {
+                "tags": [
+                    "Tipos venda"
+                ],
+                "summary": "Listagem / Busca de Tipos de Venda",
+                "description": "Retorna todos os tipos de venda cadastrados. Se passados os parâmetros codEmpresa e codTipoVenda, retorna um registro específico.",
+                "operationId": "6f2ba014bf4541bea15b9c7a0e152eed",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Código da Empresa para filtro específico",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codTipoVenda",
+                        "in": "query",
+                        "description": "Código do Tipo de Venda para filtro específico",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso no retorno dos dados",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Tipos venda"
+                ],
+                "summary": "Sincronização de Tipos de Venda Dinâmico (UpInsert)",
+                "description": "Insere ou atualiza registros na tabela tipos_venda dinamicamente usando chaves compostas.",
+                "operationId": "ab0cbeca1a20be9f2ec45474a7bceb6c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codTipoVenda"
+                                ],
+                                "properties": {
+                                    "codEmpresa": {
+                                        "type": "string",
+                                        "example": "100"
+                                    },
+                                    "codTipoVenda": {
+                                        "type": "string",
+                                        "example": "VDA_VISTA"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tipo de venda sincronizado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Tipo de venda processado"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Chaves obrigatórias ausentes"
+                    },
+                    "500": {
+                        "description": "Erro operacional no banco de dados"
+                    }
+                }
+            }
+        },
+        "/api/titulos-aberto": {
+            "get": {
+                "tags": [
+                    "Titulos em Aberto"
+                ],
+                "summary": "Lista títulos em aberto com filtros",
+                "operationId": "ecff80a49b5a004e74a8b43d5e20992e",
+                "parameters": [
+                    {
+                        "name": "codEmpresa",
+                        "in": "query",
+                        "description": "Filtrar por Código da Empresa (Obrigatório)",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "codCliente",
+                        "in": "query",
+                        "description": "Filtrar por Código do Cliente",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "titulo",
+                        "in": "query",
+                        "description": "Filtrar por Número/Código do Título",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "notaFiscal",
+                        "in": "query",
+                        "description": "Filtrar por Nota Fiscal",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Titulos em Aberto"
+                ],
+                "summary": "Upsert dinâmico de Títulos em Aberto",
+                "operationId": "4d2e3fe5b12945a84eb2668c662c56e5",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "codEmpresa",
+                                    "codCliente",
+                                    "titulo",
+                                    "notaFiscal"
+                                ]
+                            },
+                            "example": {
+                                "codEmpresa": "01",
+                                "codCliente": "CLI-010",
+                                "titulo": "FAT-12345",
+                                "notaFiscal": "NF-8852"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Processado com sucesso"
+                    },
+                    "400": {
+                        "description": "Erro nos dados obrigatórios"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Classes desconto",
+            "description": "Gerenciamento dinâmico de classes de desconto"
+        },
+        {
+            "name": "Clientes",
+            "description": "Gerenciamento de Clientes"
+        },
+        {
+            "name": "Condições de Venda",
+            "description": "Gerenciamento das condições de pagamento e venda"
+        },
+        {
+            "name": "Decoracoes",
+            "description": "Cadastro de Decorações de Produtos"
+        },
+        {
+            "name": "Estoque",
+            "description": "Gerenciamento dinâmico de saldo de estoque centralizado"
+        },
+        {
+            "name": "Linhas",
+            "description": "Cadastro de Linhas de Produtos"
+        },
+        {
+            "name": "Marcas",
+            "description": "Cadastro de Marcas de Produtos"
+        },
+        {
+            "name": "Pedidos",
+            "description": "Gerenciamento dinâmico de pedidos"
+        },
+        {
+            "name": "Logs de Importação",
+            "description": "Gerenciamento de logs na tabela pedidos_log_importacao"
+        },
+        {
+            "name": "Pedido notas",
+            "description": "Gerenciamento dinâmico de notas fiscais de pedidos"
+        },
+        {
+            "name": "Produtos",
+            "description": "Gerenciamento dinâmico de produtos"
+        },
+        {
+            "name": "Representantes",
+            "description": "Gerenciamento de Representantes do Barramento"
+        },
+        {
+            "name": "Tabela de Preços",
+            "description": "Gerenciamento das configurações de tabelas de preços"
+        },
+        {
+            "name": "Tabela de Preços x Produtos",
+            "description": "Vínculo de preços específicos de produtos"
+        },
+        {
+            "name": "Tabela de Preços x Representantes",
+            "description": "Vínculo entre representantes e tabelas permitidas"
+        },
+        {
+            "name": "Tipos venda",
+            "description": "Gerenciamento dinâmico de tipos de venda"
+        },
+        {
+            "name": "Titulos em Aberto",
+            "description": "Gerenciamento dinâmico e Upsert de títulos em aberto"
+        },
+        {
+            "name": "Representantes x Clientes",
+            "description": "Consulta da carteira de clientes (View)"
+        }
+    ]
+}

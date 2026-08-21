@@ -1,0 +1,105 @@
+/* SIDEBAR COM GRADIENTE AZUL SUAVE */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    /* Gradiente azul suave vertical */
+    background: linear-gradient(180deg, #090d18 0%, #1e3a8a 100%);
+    color: #fff;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ESTADO COLAPSADO */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* ESCONDE TEXTOS QUANDO COLAPSADO */
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .sidebar-header small,
+.sidebar.collapsed .sidebar-header h5,
+.sidebar.collapsed .sidebar-footer {
+    display: none;
+}
+
+/* HEADER */
+.sidebar-header {
+    padding: 15px;
+    /* Borda sutil para não contrastar demais com o azul */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* FOOTER (Logado como...) */
+.sidebar-footer {
+    padding: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: auto; /* Empurra para o final da sidebar */
+}
+
+/* MENU */
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px; /* Bordas um pouco mais arredondadas */
+    margin: 4px 10px; /* Mais respiro entre os itens */
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    /* Azul mais claro e vivo para o item selecionado */
+    background-color: #3b82f6; 
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ÍCONES CENTRALIZADOS QUANDO COLAPSADO */
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+    margin: 4px 5px;
+}
+
+.sidebar.collapsed .nav-link i {
+    font-size: 1.25rem;
+}
+
+/* CONTEÚDO */
+.content-area {
+    margin-left: 250px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+/* CONTEÚDO QUANDO SIDEBAR COLAPSADA */
+.sidebar.collapsed + .content-area {
+    margin-left: 70px;
+}
+
+/* GRADIENTE VERDE DO RANKING */
+.bg-gradient-green {
+    background: linear-gradient(135deg, #1fa37a 0%, #29d094 100%) !important;
+    color: white;
+}
+
+/* CARDS DE MEDALHAS */
+.card-medal {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px;
+}
+
+.card-medal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
