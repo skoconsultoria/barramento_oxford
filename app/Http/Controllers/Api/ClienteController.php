@@ -16,6 +16,7 @@ class ClienteController extends Controller
     #[OA\Get(
         path: "/api/clientes",
         summary: "Consulta de Clientes",
+        security: [["bearerAuth" => []]],
         description: "Retorna clientes filtrados por Empresa e Origem (obrigatórios). Pode-se filtrar também por Código, CPF/CNPJ ou Status de Integração. Suporta paginação para grandes volumes de dados.",
         tags: ["Clientes"],
         parameters: [
@@ -106,6 +107,7 @@ class ClienteController extends Controller
         path: "/api/clientes",
         summary: "Sincronização de Cliente (Upsert)",
         description: "Envia os dados do cliente. O sistema mapeia automaticamente as colunas enviadas.",
+        security: [["bearerAuth" => []]],
         tags: ["Clientes"],
         parameters: [
             new OA\Parameter(

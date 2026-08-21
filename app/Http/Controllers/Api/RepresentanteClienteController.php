@@ -15,7 +15,7 @@ class RepresentanteClienteController extends Controller
         summary: "Consulta a carteira de clientes dos representantes",
         description: "Retorna os dados da view representantes_clientes com base na empresa e no representante.",
         tags: ["Representantes x Clientes"],
-        security: [["bearerAuth" => []]],
+        security: [["bearerAuth" => []]], 
         parameters: [
             new OA\Parameter(name: "codEmpresa", in: "query", description: "Código da Empresa", required: false, schema: new OA\Schema(type: "integer")),
             new OA\Parameter(name: "codRepres", in: "query", description: "Código do Representante", required: false, schema: new OA\Schema(type: "string"))

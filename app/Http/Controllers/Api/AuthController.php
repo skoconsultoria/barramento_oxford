@@ -6,36 +6,42 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use OpenApi\Attributes as OA;
 
+#[OA\Tag(name: "Autenticação", description: "Endpoints para obtenção do token fixo da API")]
 class AuthController extends Controller
 {
-    /**
-     * @OA\Post(
-     *     path="/api/login",
-     *     summary="Autenticação do usuário e geração de token",
-     *     tags={"Autenticação"},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"email","password"},
-     *             @OA\Property(property="email", type="string", format="email", example="usuario@empresa.com"),
-     *             @OA\Property(property="password", type="string", format="password", example="123456")
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="Login efetuado com sucesso",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="token", type="string", example="1|qv8A2x..."),
-     *             @OA\Property(property="user", type="object")
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=401,
-     *         description="Credenciais inválidas"
-     *     )
-     * )
-     */
+    #[OA\Post(
+        path: "/api/login",
+        summary: "Obter token de acesso estático",
+        tags: ["Autenticação"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["email", "password"],
+                properties: [
+                    new OA\Property(property: "email", type: "string", format: "email", example: "usuario@empresa.com"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "123456")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Login efetuado com sucesso (retorna o token fixo)",
+                content: new OA\JsonContent(
+                    properties: [
+                        new OA\Property(property: "token", type: "string", example: "1|aBcDeFg..."),
+                        new OA\Property(property: "user", type: "object")
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 401,
+                description: "Credenciais inválidas"
+            )
+        ]
+    )]
     public function login(Request $request)
     {
         $request->validate([
@@ -51,32 +57,33 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $token = $user->createToken('app_token')->plainTextToken;
+        // Retorna o mesmo token permanente configurado no .env ou definido estaticamente
+        $fixedToken = env('API_FIXED_TOKEN', 'COLE_AQUI_O_TOKEN_GERADO');
 
         return response()->json([
-            'token' => $token,
+            'token' => $fixedToken,
             'user'  => $user
         ]);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/logout",
-     *     summary="Encerra a sessão e revoga o token atual",
-     *     tags={"Autenticação"},
-     *     security={{"bearerAuth": {}}},
-     *     @OA\Response(
-     *         response=200,
-     *         description="Token revogado com sucesso"
-     *     )
-     * )
-     */
+    #[OA\Post(
+        path: "/api/logout",
+        summary: "Informa o encerramento da sessão do cliente",
+        tags: ["Autenticação"],
+        security: [["bearerAuth" => []]],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Sessão encerrada no cliente"
+            )
+        ]
+    )]
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
-
+        // Não apagamos o token do banco ($user->currentAccessToken()->delete()) 
+        // para garantir que ele permaneça ativo e fixo.
         return response()->json([
-            'message' => 'Token revogado com sucesso.'
+            'message' => 'Sessão encerrada com sucesso (token permanente mantido).'
         ]);
     }
 }

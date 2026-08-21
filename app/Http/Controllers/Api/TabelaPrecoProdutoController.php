@@ -15,7 +15,7 @@ class TabelaPrecoProdutoController extends Controller
         path: "/api/tabelas-preco-produtos",
         summary: "Lista preços dos produtos com filtros dinâmicos",
         tags: ["Tabela de Preços x Produtos"],
-        security: [["bearerAuth" => []]],
+        security: [["bearerAuth" => []]], 
         parameters: [
             new OA\Parameter(name: "codEmpresa", in: "query", description: "Código da Empresa", required: false, schema: new OA\Schema(type: "integer")),
             new OA\Parameter(name: "codTabela", in: "query", description: "Código da Tabela", required: false, schema: new OA\Schema(type: "string")),

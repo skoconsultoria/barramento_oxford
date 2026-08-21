@@ -16,6 +16,7 @@ class PedidoController extends Controller
     #[OA\Post(
         path: "/api/pedidos",
         summary: "Sincronização de Pedido Completo (UpInsert)",
+        security: [["bearerAuth" => []]],
         tags: ["Pedidos"]
     )]
     #[OA\RequestBody(
@@ -93,6 +94,7 @@ class PedidoController extends Controller
     #[OA\Get(
         path: "/api/pedidos",
         summary: "Consulta de Pedidos por Empresa e Origem",
+        security: [["bearerAuth" => []]],
         description: "Retorna os pedidos filtrados obrigatoriamente por Empresa e Origem. Filtros de Pedido e Referência são opcionais.",
         tags: ["Pedidos"],
         parameters: [

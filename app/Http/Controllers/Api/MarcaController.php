@@ -40,7 +40,7 @@ class MarcaController extends Controller
         path: "/api/marcas",
         summary: "Cria ou atualiza uma marca (Upsert)",
         tags: ["Marcas"],
-        security: [["bearerAuth" => []]],
+        security: [["bearerAuth" => []]], 
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(

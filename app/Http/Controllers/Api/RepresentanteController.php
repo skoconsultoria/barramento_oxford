@@ -16,7 +16,7 @@ class RepresentanteController extends Controller
         path: "/api/representantes",
         summary: "Lista representantes com filtros dinâmicos",
         description: "Se nenhum filtro for passado, retorna os primeiros 100 registros. Se codRepres e codEmpresa forem passados, funciona como um 'show'.",
-        tags: ["Representantes"],
+        tags: ["Representantes"], 
         security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(name: "codRepres", in: "query", description: "Código do Representante (Exato)", required: false, schema: new OA\Schema(type: "string")),

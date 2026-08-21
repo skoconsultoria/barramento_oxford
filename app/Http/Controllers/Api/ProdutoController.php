@@ -14,7 +14,7 @@ class ProdutoController extends Controller
     #[OA\Get(
         path: "/api/produtos",
         summary: "Lista produtos com filtros",
-        tags: ["Produtos"],
+        tags: ["Produtos"], 
         security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(

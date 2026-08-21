@@ -23,6 +23,9 @@ use OpenApi\Attributes as OA;
 #[OA\Tag(name: "Tabela de Preços x Produtos", description: "Vínculo de preços específicos de produtos")]
 #[OA\Tag(name: "Tabela de Preços x Representantes", description: "Vínculo entre representantes e tabelas permitidas")]
 #[OA\Tag(name: "Clientes", description: "Gerenciamento de Clientes")]
+
+#[OA\Tag(name: "Autenticação", description: "Endpoints para login e encerramento de sessão")]
+
 // Adicione as novas conforme criar (Marcas, Linhas, etc.)
 abstract class Controller extends BaseController
 {

@@ -13,6 +13,7 @@ class PedidoLogImportacaoController extends Controller
     #[OA\Post(
         path: "/api/pedidos/log-importacao",
         summary: "Registra log de importação de pedido",
+        security: [["bearerAuth" => []]],
         tags: ["Logs de Importação"]
     )]
     #[OA\RequestBody(

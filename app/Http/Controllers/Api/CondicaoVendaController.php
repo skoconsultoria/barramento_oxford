@@ -17,6 +17,7 @@ class CondicaoVendaController extends Controller
         summary: "Consulta Condições de Venda",
         description: "Retorna todas as condições de venda filtradas por empresa (codEmpresa obrigatório).",
         tags: ["Condições de Venda"],
+        security: [["bearerAuth" => []]],// Exige autenticação Bearer no Swagger
         parameters: [
             new OA\Parameter(name: "codEmpresa", in: "query", required: true, schema: new OA\Schema(type: "string"), description: "Código da Empresa"),
             new OA\Parameter(name: "codPagamento", in: "query", required: false, schema: new OA\Schema(type: "string"), description: "Código da Condição de Pagamento")
@@ -46,7 +47,6 @@ class CondicaoVendaController extends Controller
 
             // Retorna todos os registros de uma vez
             $dados = $query->get();
-            //$dados = $query->paginate(100);
 
             return response()->json([
                 'status' => 'sucesso',
@@ -65,6 +65,7 @@ class CondicaoVendaController extends Controller
         summary: "Sincronização de Condição de Venda (Upsert)",
         description: "Envia os dados da condição. Utiliza codEmpresa e codPagamento como chave composta para atualizar ou criar.",
         tags: ["Condições de Venda"],
+        security: [["bearerAuth" => []]], // Exige autenticação Bearer no Swagger
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(

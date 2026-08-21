@@ -15,7 +15,7 @@ class TabelaPrecoController extends Controller
         path: "/api/tabela-preco",
         summary: "Lista configurações de tabelas com filtros",
         tags: ["Tabela de Preços"],
-        security: [["bearerAuth" => []]],
+        security: [["bearerAuth" => []]], 
         parameters: [
             new OA\Parameter(name: "codEmpresa", in: "query", description: "Código da Empresa", required: false, schema: new OA\Schema(type: "integer")),
             new OA\Parameter(name: "codTabela", in: "query", description: "Código da Tabela", required: false, schema: new OA\Schema(type: "string"))

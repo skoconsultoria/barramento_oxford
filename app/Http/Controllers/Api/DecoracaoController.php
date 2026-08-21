@@ -14,7 +14,7 @@ class DecoracaoController extends Controller
     #[OA\Get(
         path: "/api/decoracoes",
         summary: "Lista decorações com filtros",
-        tags: ["Decoracoes"],
+        tags: ["Decoracoes"], 
         security: [["bearerAuth" => []]],
         parameters: [
             new OA\Parameter(name: "codEmpresa", in: "query", description: "Código da Empresa", required: false, schema: new OA\Schema(type: "integer")),

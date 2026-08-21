@@ -14,6 +14,7 @@ class ClasseDescontoController extends Controller
         path: "/api/classes-desconto",
         summary: "Listagem / Busca de Classes de Desconto",
         description: "Retorna todas as classes de desconto. Se passados os parâmetros codEmpresa e codClasse, retorna um registro específico.",
+        security: [["bearerAuth" => []]],
         tags: ["Classes desconto"]
     )]
     #[OA\Parameter(name: "codEmpresa", in: "query", description: "Código da Empresa para filtro específico", required: false, schema: new OA\Schema(type: "string")),
@@ -74,6 +75,7 @@ class ClasseDescontoController extends Controller
         path: "/api/classes-desconto",
         summary: "Sincronização de Classes de Desconto Dinâmico (UpInsert)",
         description: "Insere ou atualiza registros na tabela classes_desconto dinamicamente usando chaves compostas.",
+        security: [["bearerAuth" => []]],
         tags: ["Classes desconto"]
     )]
     #[OA\RequestBody(

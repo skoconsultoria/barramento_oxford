@@ -13,6 +13,7 @@ class EstoqueController extends Controller
     #[OA\Post(
         path: "/api/estoque-centralizado",
         summary: "Sincronização de Estoque Centralizado Dinâmico (UpInsert)",
+        security: [["bearerAuth" => []]],
         description: "Insere ou atualiza registros na tabela estoque_centralizado dinamicamente usando chaves compostas.",
         tags: ["Estoque"]
     )]

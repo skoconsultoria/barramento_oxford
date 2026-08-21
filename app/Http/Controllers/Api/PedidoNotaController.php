@@ -13,6 +13,7 @@ class PedidoNotaController extends Controller
     #[OA\Post(
         path: "/api/pedido-notas",
         summary: "Sincronização de Notas de Pedidos Dinâmico (UpInsert)",
+        security: [["bearerAuth" => []]],
         description: "Insere ou atualiza registros na tabela pedidos_notas dinamicamente usando chaves compostas.",
         tags: ["Pedido notas"]
     )]
@@ -102,7 +103,8 @@ class PedidoNotaController extends Controller
         path: "/api/pedido-notas",
         summary: "Listagem / Busca de Notas de Pedidos",
         description: "Retorna todas as notas de pedidos cadastradas. Se passados os parâmetros codEmpresa e numeroNF, retorna um registro específico.",
-        tags: ["Pedido notas"]
+        tags: ["Pedido notas"],
+        security: [["bearerAuth" => []]]
     )]
     #[OA\Parameter(name: "codEmpresa", in: "query", description: "Código da Empresa para filtro específico", required: false, schema: new OA\Schema(type: "string")),
      OA\Parameter(name: "numeroNF", in: "query", description: "Número da NF para filtro específico", required: false, schema: new OA\Schema(type: "string"))]
